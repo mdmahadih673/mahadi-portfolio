@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight, Download } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#hero', id: 'hero' },
@@ -13,6 +14,8 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,11 +25,14 @@ export default function Navbar() {
   useEffect(() => {
     const revealAfterHero = () => setHeroReady(true);
     const resetAfterHero = () => setHeroReady(false);
-    window.addEventListener('hero:ready', revealAfterHero);
-    window.addEventListener('hero:reset', resetAfterHero);
-    const readyFrame = window.__mahadiHeroReady
-      ? window.requestAnimationFrame(revealAfterHero)
-      : null;
+    let readyFrame = null;
+    if (isHomePage) {
+      window.addEventListener('hero:ready', revealAfterHero);
+      window.addEventListener('hero:reset', resetAfterHero);
+      if (window.__mahadiHeroReady) {
+        readyFrame = window.requestAnimationFrame(revealAfterHero);
+      }
+    }
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
@@ -47,30 +53,39 @@ export default function Navbar() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    const scrollFrame = window.requestAnimationFrame(handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('hero:ready', revealAfterHero);
       window.removeEventListener('hero:reset', resetAfterHero);
+      window.cancelAnimationFrame(scrollFrame);
       if (readyFrame !== null) window.cancelAnimationFrame(readyFrame);
     };
-  }, []);
+  }, [isHomePage]);
 
   const handleLinkClick = (e, href) => {
-    e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
+    if (!isHomePage) return;
+
+    e.preventDefault();
+    const target = document.getElementById(href.slice(1));
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const navVisible = heroReady || !isHomePage;
+  const solidHeader = isScrolled || !isHomePage;
+  const currentActiveSection = isHomePage ? activeSection : 'works';
+  const sectionHref = (href) => (isHomePage ? href : `/${href}`);
 
   return (
     <>
       <header
         id="main-navbar"
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-[opacity,transform,background-color,border-color,box-shadow,padding] duration-500 ${heroReady ? 'translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-4 opacity-0 pointer-events-none'} ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-[opacity,transform,background-color,border-color,box-shadow,padding] duration-500 ${navVisible ? 'translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-4 opacity-0 pointer-events-none'} ${
+          solidHeader
             ? 'py-3 bg-black/95 border-b border-[#222222] backdrop-blur-sm shadow-md'
             : 'py-4 bg-transparent border-b border-transparent'
         }`}
@@ -78,8 +93,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Monogram Logo */}
           <a
-            href="#hero"
-            onClick={(e) => handleLinkClick(e, '#hero')}
+            href={sectionHref('#hero')}
+            onClick={(e) => handleLinkClick(e, sectionHref('#hero'))}
             className="group flex items-center gap-3 select-none"
             aria-label="Mahadi Hasan — Home"
           >
@@ -102,12 +117,12 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = currentActiveSection === item.id;
               return (
                 <a
                   key={item.id}
-                  href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  href={sectionHref(item.href)}
+                  onClick={(e) => handleLinkClick(e, sectionHref(item.href))}
                   className={`relative font-mono-code text-xs uppercase tracking-widest py-1 transition-colors duration-200 ${
                     isActive
                       ? 'text-[#FFFBD4] font-bold'
@@ -119,7 +134,7 @@ export default function Navbar() {
                   </span>
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#A90E02]" />
+                    <span className="section-active-marker absolute bottom-0 left-0 right-0 h-[2px] bg-[#A90E02]" />
                   )}
                 </a>
               );
@@ -140,7 +155,7 @@ export default function Navbar() {
             <a
               href="/api/download-cv"
               download="Mahadi_Hasan_MERN_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono-code tracking-widest uppercase bg-[#A90E02] text-[#FFFBD4] hover:bg-[#850b02] transition-colors duration-300 font-bold cursor-pointer"
+              className="snake-hover snake-hover-fast hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono-code tracking-widest uppercase bg-[#A90E02] text-[#FFFBD4] hover:bg-[#850b02] transition-colors duration-300 font-bold cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -149,7 +164,7 @@ export default function Navbar() {
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-[#FFFBD4] hover:text-[#A90E02] transition-colors"
+              className="snake-hover snake-hover-reverse md:hidden p-2 text-[#FFFBD4] hover:text-[#A90E02] transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -160,7 +175,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-black flex flex-col justify-center px-8 md:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col justify-start overflow-y-auto overscroll-contain bg-black px-8 py-20 md:hidden">
           <div className="absolute top-6 left-6 font-mono-code text-xs text-[#A8A8A8]">
             {'// NAVIGATION'}
           </div>
@@ -168,8 +183,8 @@ export default function Navbar() {
             {NAV_ITEMS.map((item, idx) => (
               <a
                 key={item.id}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href)}
+                href={isHomePage ? item.href : `/${item.href}`}
+                onClick={(e) => handleLinkClick(e, isHomePage ? item.href : `/${item.href}`)}
                 className="group flex items-baseline justify-between py-2 border-b border-[#222222]"
               >
                 <div className="flex items-baseline gap-4">

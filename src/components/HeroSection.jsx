@@ -98,9 +98,11 @@ export default function HeroSection() {
         />
       </div>
 
-      <h1 ref={nameRef} className="pointer-events-none absolute left-1/2 top-[43%] z-10 w-full -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-display text-[clamp(3.3rem,17.2vw,18rem)] font-black leading-[0.78] tracking-[-0.055em] text-[#C61108] sm:top-[43%]">
-        MAHADI HASAN
-      </h1>
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center pb-[14svh]">
+        <h1 ref={nameRef} className="w-full whitespace-nowrap text-center font-display text-[clamp(3.3rem,17.2vw,18rem)] font-black leading-[0.78] tracking-[-0.055em] text-[#C61108]">
+          MAHADI HASAN
+        </h1>
+      </div>
 
       <div ref={portraitRef} className="pointer-events-none absolute inset-0 z-20 opacity-0">
         <Image
@@ -123,15 +125,15 @@ export default function HeroSection() {
 
           <div ref={detailsRef} className="mt-5 flex items-center gap-3 opacity-0 sm:mt-7">
             <span className="mr-1 h-8 w-[2px] bg-[#C61108]" />
-            <a href="https://github.com/mdmahadih673" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub Profile" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><GithubIcon className="h-4 w-4" /></a>
-            <a href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn Profile" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><LinkedinIcon className="h-4 w-4" /></a>
-            <a href="mailto:mdmahadih673@gmail.com" aria-label="Email" title="Email Mahadi" className="flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Mail className="h-4 w-4" /></a>
+            <a href="https://github.com/mdmahadih673" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub Profile" className="snake-hover snake-hover-fast flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><GithubIcon className="h-4 w-4" /></a>
+            <a href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn Profile" className="snake-hover snake-hover-reverse flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><LinkedinIcon className="h-4 w-4" /></a>
+            <a href="mailto:mdmahadih673@gmail.com" aria-label="Email" title="Email Mahadi" className="snake-hover snake-hover-slow flex h-9 w-9 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Mail className="h-4 w-4" /></a>
           </div>
 
           <div ref={controlsRef} className="mt-6 flex flex-wrap items-center gap-2 opacity-0 sm:mt-8 sm:gap-3">
-            <a href="#works" className="inline-flex items-center gap-2 bg-[#C61108] px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-white transition-colors hover:bg-[#FFFBD4] hover:text-black sm:text-xs">VIEW MY WORK <ArrowUpRight className="h-3.5 w-3.5" /></a>
-            <a href="#contact" className="inline-flex items-center gap-2 border border-[#FFFBD4]/60 px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108] sm:text-xs">CONTACT ME <ArrowDown className="h-3.5 w-3.5" /></a>
-            <a href="/Mahadi_Hasan_MERN_Resume.pdf" download="Mahadi_Hasan_MERN_Resume.pdf" aria-label="Download CV" title="Download CV" className="inline-flex h-11 w-11 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Download className="h-4 w-4" /></a>
+            <a href="#works" className="snake-hover snake-hover-fast inline-flex items-center gap-2 bg-[#C61108] px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-white transition-colors hover:bg-[#FFFBD4] hover:text-black sm:text-xs">VIEW MY WORK <ArrowUpRight className="h-3.5 w-3.5" /></a>
+            <a href="#contact" className="snake-hover snake-hover-reverse inline-flex items-center gap-2 border border-[#FFFBD4]/60 px-4 py-3 font-mono-code text-[10px] font-bold tracking-[0.09em] text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108] sm:text-xs">CONTACT ME <ArrowDown className="h-3.5 w-3.5" /></a>
+            <a href="/Mahadi_Hasan_MERN_Resume.pdf" download="Mahadi_Hasan_MERN_Resume.pdf" aria-label="Download CV" title="Download CV" className="snake-hover snake-hover-slow inline-flex h-11 w-11 items-center justify-center border border-[#FFFBD4]/45 text-[#FFFBD4] transition-colors hover:border-[#C61108] hover:bg-[#C61108]"><Download className="h-4 w-4" /></a>
           </div>
         </div>
 

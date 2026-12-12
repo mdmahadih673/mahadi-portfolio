@@ -1,71 +1,49 @@
-'use client';
+import { ArrowUpRight, ArrowUp } from 'lucide-react';
+import Link from 'next/link';
 
-import { ArrowUpRight } from 'lucide-react';
+const footerLinks = [
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Projects', href: '/#works' },
+  { label: 'Contact', href: '/#contact' },
+];
 
 export default function Footer() {
-  const currentYear = 2026;
-
   return (
-    <footer className="w-full bg-[#050505] border-t border-[#1C1C1C] text-[#FFFBD4] py-16 px-6 md:px-12 selection:bg-[#A90E02] selection:text-[#FFFBD4]">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        {/* Brand Monogram & Identity */}
-        <div className="flex items-center gap-4">
-          <div className="relative w-10 h-10 border border-[#FFFBD4]/40 bg-black flex items-center justify-center">
-            <span className="font-display text-2xl text-[#FFFBD4] tracking-widest leading-none pt-0.5">
-              MH
-            </span>
-            <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#A90E02]" />
+    <footer className="w-full border-t border-[#262626] bg-black px-5 py-10 text-[#FFFBD4] sm:px-6 md:px-12 md:py-12">
+      <div className="mx-auto grid max-w-7xl gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
+        <div className="flex items-center gap-4 sm:col-span-2 lg:col-span-5">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center border border-[#FFFBD4]/40 bg-[#080808]">
+            <span className="font-display pt-0.5 text-2xl leading-none tracking-widest">MH</span>
+            <span aria-hidden="true" className="absolute -right-1 -top-1 h-2 w-2 bg-[#A90E02]" />
           </div>
           <div>
-            <span className="font-editorial text-sm font-bold tracking-wider text-[#FFFBD4] uppercase block">
-              Mahadi Hasan
-            </span>
-            <span className="font-mono-code text-[11px] text-[#A8A8A8] tracking-widest uppercase">
-              MERN Stack Developer • Bangladesh
-            </span>
+            <p className="font-editorial text-sm font-bold uppercase tracking-wider">Mahadi Hasan</p>
+            <p className="mt-1 font-mono-code text-[11px] text-[#A8A8A8]">MERN Stack Developer · Bangladesh</p>
           </div>
         </div>
 
-        {/* Editorial Footnote */}
-        <div className="font-mono-code text-xs text-[#A8A8A8] tracking-widest uppercase text-left md:text-center">
-          <span className="text-[#A90E02] font-bold">CREATIVE EDITORIAL IDENTITY</span>
-          <br />
-          <span>ZERO GRADIENTS • STRICT MONOCHROME &amp; ACCENT RED</span>
-        </div>
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-3 font-mono-code text-xs uppercase tracking-wider sm:col-span-1 lg:col-span-3">
+          {footerLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="w-fit text-[#A8A8A8] transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A90E02]">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-        {/* Navigation & Rights */}
-        <div className="flex flex-col md:items-end gap-2 font-mono-code text-xs text-[#A8A8A8]">
-          <div className="flex items-center gap-6">
-            <a
-              href="https://github.com/mdmahadih673"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#FFFBD4] flex items-center gap-1 transition-colors"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3 text-[#A90E02]" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#FFFBD4] flex items-center gap-1 transition-colors"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3 text-[#A90E02]" />
-            </a>
-            <a
-              href="mailto:mdmahadih673@gmail.com"
-              className="hover:text-[#FFFBD4] flex items-center gap-1 transition-colors"
-            >
-              <span>Email</span>
-              <ArrowUpRight className="w-3 h-3 text-[#A90E02]" />
-            </a>
-          </div>
-          <span className="text-[11px] text-[#666666]">
-            &copy; {currentYear} Mahadi Hasan. All rights reserved.
-          </span>
+        <div className="flex flex-col items-start gap-3 sm:col-span-1 lg:col-span-4 lg:items-end">
+          <p className="font-editorial text-sm text-[#A8A8A8]">Open to learning, collaboration, and junior opportunities.</p>
+          <a href="mailto:mdmahadih673@gmail.com" className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-[#FFFBD4] transition-colors hover:text-[#A90E02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A90E02]">
+            Say hello <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 text-[#A90E02]" />
+          </a>
         </div>
+      </div>
+
+      <div className="mx-auto mt-9 flex max-w-7xl flex-col gap-3 border-t border-[#1F1F1F] pt-5 font-mono-code text-[10px] uppercase tracking-wider text-[#777] sm:flex-row sm:items-center sm:justify-between">
+        <span>© Mahadi Hasan. All rights reserved.</span>
+        <Link href="/#hero" className="inline-flex w-fit items-center gap-2 transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A90E02]">
+          Back to top <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 text-[#A90E02]" />
+        </Link>
       </div>
     </footer>
   );

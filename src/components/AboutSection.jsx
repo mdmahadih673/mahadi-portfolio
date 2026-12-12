@@ -1,63 +1,16 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MapPin, Target, Compass, Mail, ArrowUpRight, Download, BookOpen, Heart } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function AboutSection() {
-  const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const bioRef = useRef(null);
-  const photoCardRef = useRef(null);
-  const detailsRef = useRef(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      // Staggered reveal as section enters viewport
-      gsap.from(headingRef.current, {
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: 'top 90%',
-        },
-        y: 32,
-        opacity: 0,
-        duration: 0.62,
-        ease: 'power2.out',
-      });
-
-      gsap.from([bioRef.current, photoCardRef.current, detailsRef.current], {
-        scrollTrigger: {
-          trigger: bioRef.current,
-          start: 'top 86%',
-        },
-        y: 28,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.68,
-        ease: 'power2.out',
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="about"
-      ref={sectionRef}
       className="relative w-full bg-[#FFFBD4] text-[#000000] py-24 md:py-36 px-6 md:px-12 selection:bg-[#A90E02] selection:text-[#FFFBD4]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Index Header */}
-        <div className="flex items-center justify-between border-b-2 border-black/15 pb-6 mb-16">
+        <div data-enter="left" className="flex items-center justify-between border-b-2 border-black/15 pb-6 mb-16">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold tracking-widest text-[#A90E02] uppercase">
@@ -70,7 +23,7 @@ export default function AboutSection() {
         </div>
 
         {/* Large Typographic Editorial Heading */}
-        <div ref={headingRef} className="mb-16 md:mb-24">
+        <div data-enter="mask" className="mb-16 md:mb-24">
           <p className="font-mono-code text-xs tracking-widest text-black/50 uppercase mb-4">
             {'// PHILOSOPHY & APPROACH'}
           </p>
@@ -84,9 +37,9 @@ export default function AboutSection() {
         </div>
 
         {/* Asymmetric Layout Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div data-stagger="0.16" className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column (5 Cols): Developer Portrait & Status Card */}
-          <div ref={photoCardRef} className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="relative border-2 border-black bg-black p-3">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
                 <Image
@@ -116,7 +69,7 @@ export default function AboutSection() {
               <div className="flex items-center gap-3">
                 <Target className="w-4 h-4 text-[#A90E02] shrink-0" />
                 <span className="font-mono-code text-xs text-black/80 font-bold uppercase tracking-wider">
-                  ROLE: AI-Driven MERN Engineer
+                  ROLE: MERN Stack Developer
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -129,25 +82,24 @@ export default function AboutSection() {
           </div>
 
           {/* Right Column (7 Cols): Narrative, Focus & Socials */}
-          <div ref={bioRef} className="lg:col-span-7 flex flex-col gap-8">
+          <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="space-y-6 text-black/85 font-editorial text-lg md:text-xl leading-relaxed">
               <p className="font-bold text-2xl md:text-3xl text-black leading-snug">
-                I&apos;m a Computer Science diploma student learning full-stack web development by building practical projects.
+                I&apos;m studying for a Diploma in Computer Science and learning web development by building practical projects.
               </p>
               <p>
-                I enjoy learning both backend engineering and thoughtful user-interface design. Through personal projects, I&apos;m practicing
-                MongoDB Atlas, Mongoose ODM, Express.js modular patterns, React, Node.js, and TypeScript—alongside
-                Next.js App Router, authentication, and payment integrations, while continuing to strengthen my fundamentals.
+                I enjoy working across the frontend and backend. My projects give me hands-on practice with React, Next.js,
+                Node.js, Express, MongoDB, and TypeScript, while I keep strengthening the fundamentals behind them.
               </p>
               <p>
-                I care about maintainable code, clear design, and useful interactions. I use AI coding tools to support my workflow, while learning to understand and improve the code they help me write.
+                I care about clear interfaces and code that is easy to follow. I use AI coding tools as assistants, then review and learn from the code they suggest.
               </p>
             </div>
 
             {/* Editorial Focus Areas */}
-            <div ref={detailsRef} className="pt-8 border-t-2 border-black/15">
+            <div className="pt-8 border-t-2 border-black/15">
               <h3 className="font-mono-code text-xs uppercase tracking-widest text-black/50 mb-6">
-                {'// CORE AREAS OF SPECIALIZATION'}
+                {'// WHAT I’M LEARNING AND BUILDING'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="border-l-2 border-[#A90E02] pl-4">
@@ -155,8 +107,7 @@ export default function AboutSection() {
                     MERN Web Apps
                   </h4>
                   <p className="text-sm text-black/75 leading-normal">
-                    Production-quality full-stack architectures with modular API routes,
-                    resilient MongoDB data persistence, and reactive React frontends.
+                    Building web apps with React interfaces, Express APIs, and MongoDB data.
                   </p>
                 </div>
 
@@ -165,8 +116,7 @@ export default function AboutSection() {
                     Next.js Engineering
                   </h4>
                   <p className="text-sm text-black/75 leading-normal">
-                    Server-side rendering, Server Components, caching &amp; ISR, optimized layouts, and
-                    lightning-fast bundle delivery.
+                    Using the App Router, server and client components, and responsive page layouts.
                   </p>
                 </div>
 
@@ -175,8 +125,7 @@ export default function AboutSection() {
                     AI-Driven Workflows
                   </h4>
                   <p className="text-sm text-black/75 leading-normal">
-                    Agentic development with Cursor, Antigravity, Claude Code, and local
-                    LLM integration with Ollama for rapid full-stack delivery.
+                    Using coding assistants in my workflow and checking their suggestions before I keep them.
                   </p>
                 </div>
 
@@ -185,8 +134,7 @@ export default function AboutSection() {
                     Editorial Aesthetics
                   </h4>
                   <p className="text-sm text-black/75 leading-normal">
-                    Crafting memorable, cinematic visual identities without reliance on
-                    generic templates or gratuitous gradients.
+                    Exploring typography, spacing, and motion to make interfaces clear and distinctive.
                   </p>
                 </div>
               </div>

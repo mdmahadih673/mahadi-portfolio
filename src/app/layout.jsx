@@ -1,8 +1,10 @@
 import { Bebas_Neue, Syne, Space_Grotesk } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMotion from "@/components/PageMotion";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -59,6 +61,9 @@ export default function RootLayout({ children }) {
       className={`${bebasNeue.variable} ${syne.variable} ${spaceGrotesk.variable} bg-black`}
     >
       <body className="bg-black text-[#FFFBD4] antialiased selection:bg-[#A90E02] selection:text-[#FFFBD4] min-h-screen flex flex-col font-editorial">
+        <Suspense fallback={null}>
+          <PageMotion />
+        </Suspense>
         <SmoothScroll>
           <Navbar />
           <main className="flex-grow w-full relative">{children}</main>

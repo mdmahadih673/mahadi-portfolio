@@ -7,13 +7,13 @@ import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
-    <>
+    <div data-cursor-page="home">
       <HeroSection />
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
       <ExperienceSection />
       <ContactSection />
-    </>
+    </div>
   );
 }

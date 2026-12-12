@@ -1,97 +1,26 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projectsData } from '@/data/projects';
 import { ExternalLink, ArrowUpRight, FolderGit2, Check } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const featuredProjectIds = ['frostfit', 'mentorlagbe'];
 
 export default function ProjectsSection({ showAll = false }) {
-  const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const projectsListRef = useRef(null);
   const visibleProjects = showAll
     ? [...projectsData].reverse()
     : featuredProjectIds
         .map((id) => projectsData.find((project) => project.id === id))
         .filter(Boolean);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      // Animate Section Heading
-      gsap.from(headingRef.current, {
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: 'top 90%',
-        },
-        y: 34,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power2.out',
-      });
-
-      // Animate Each Project Card & Image Clipping Mask
-      const projectItems = projectsListRef.current?.querySelectorAll('.project-item');
-      if (projectItems) {
-        projectItems.forEach((item) => {
-          const imgWrap = item.querySelector('.project-img-wrap');
-          const content = item.querySelector('.project-content');
-
-          if (imgWrap) {
-            gsap.fromTo(
-              imgWrap,
-              { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)', opacity: 0 },
-              {
-                scrollTrigger: {
-                  trigger: item,
-                  start: 'top 86%',
-                },
-                clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-                opacity: 1,
-                duration: 0.72,
-                ease: 'power2.out',
-              }
-            );
-          }
-
-          if (content) {
-            gsap.from(content, {
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 84%',
-              },
-              y: 28,
-              opacity: 0,
-              duration: 0.62,
-              ease: 'power2.out',
-            });
-          }
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   if (showAll) {
     return (
       <section
         id="works"
-        ref={sectionRef}
         className="min-h-screen border-t border-[#1F1F1F] bg-black px-5 py-24 text-[#FFFBD4] selection:bg-[#A90E02] selection:text-[#FFFBD4] sm:px-8 md:px-12 md:py-28"
       >
         <div className="mx-auto max-w-[1440px]">
-          <div ref={headingRef} className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[#262626] pb-7 md:mb-12">
+          <div data-enter="mask" className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[#262626] pb-7 md:mb-12">
             <div>
               <p className="mb-3 flex items-center gap-3 font-mono-code text-xs font-bold uppercase tracking-widest text-[#A90E02]">
                 <span className="h-[2px] w-8 bg-[#A90E02]" /> 09 / PROJECTS
@@ -108,10 +37,10 @@ export default function ProjectsSection({ showAll = false }) {
             </span>
           </div>
 
-          <div ref={projectsListRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div data-stagger="0.07" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {visibleProjects.map((project, index) => (
-              <article key={project.id} className="group flex min-w-0 flex-col border border-[#262626] bg-[#080808] transition-colors duration-300 hover:border-[#55504A] motion-reduce:transition-none">
-                <Link href={`/projects/${project.id}`} aria-label={`View ${project.title} project details`} className="project-img-wrap relative block aspect-[16/10] overflow-hidden border-b border-[#262626] bg-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#FFFBD4]">
+              <article key={project.id} className="project-card skill-card group flex min-w-0 flex-col border border-[#262626] bg-[#080808] transition-colors duration-300 hover:border-[#55504A] motion-reduce:transition-none">
+                <a href={`/projects/${project.id}`} aria-label={`View ${project.title} project details`} className="project-img-wrap relative z-0 isolate block aspect-[16/10] overflow-hidden border-b border-[#262626] bg-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#FFFBD4]">
                   <Image
                     src={project.image}
                     alt={`${project.title} project cover`}
@@ -123,9 +52,9 @@ export default function ProjectsSection({ showAll = false }) {
                   <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate border border-white/20 bg-black/75 px-2 py-1 font-mono-code text-[10px] uppercase tracking-wider text-[#FFFBD4]">
                     {project.category}
                   </span>
-                </Link>
+                </a>
 
-                <div className="flex flex-1 flex-col p-4">
+                <div className="relative z-10 flex flex-1 flex-col bg-[#080808] p-4">
                   <p className="mb-2 font-mono-code text-[10px] uppercase tracking-widest text-[#A8A8A8]">
                     {project.number} <span className="px-1 text-[#A90E02]">/</span> {project.year}
                   </p>
@@ -138,7 +67,7 @@ export default function ProjectsSection({ showAll = false }) {
 
                   <div className="mt-4 flex min-h-6 flex-wrap gap-1.5">
                     {project.technologies.slice(0, 3).map((technology) => (
-                      <span key={technology} className="border border-[#262626] px-2 py-1 font-mono-code text-[9px] uppercase tracking-wide text-[#C8C8C8]">
+                      <span key={technology} className="tech-chip px-2 py-1 font-mono-code text-[9px] uppercase tracking-wide text-[#C8C8C8]">
                         {technology}
                       </span>
                     ))}
@@ -150,10 +79,10 @@ export default function ProjectsSection({ showAll = false }) {
                   </div>
 
                   <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#262626] pt-4 mt-5">
-                    <Link href={`/projects/${project.id}`} className="inline-flex items-center gap-2 font-mono-code text-[10px] font-bold uppercase tracking-wider text-[#FFFBD4] transition-colors hover:text-[#C61108] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
+                    <a href={`/projects/${project.id}`} className="snake-hover snake-hover-fast inline-flex items-center gap-2 font-mono-code text-[10px] font-bold uppercase tracking-wider text-[#FFFBD4] transition-colors hover:text-[#C61108] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
                       Details <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`} className="inline-flex items-center gap-1.5 font-mono-code text-[10px] uppercase tracking-wider text-[#A8A8A8] transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
+                    </a>
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`} className="snake-hover snake-hover-reverse inline-flex items-center gap-1.5 font-mono-code text-[10px] uppercase tracking-wider text-[#A8A8A8] transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFBD4]">
                       Live <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
@@ -169,12 +98,11 @@ export default function ProjectsSection({ showAll = false }) {
   return (
     <section
       id="works"
-      ref={sectionRef}
       className="relative w-full bg-black text-[#FFFBD4] py-24 md:py-36 px-6 md:px-12 selection:bg-[#A90E02] selection:text-[#FFFBD4] border-t border-[#1F1F1F]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Index Header */}
-        <div className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
+        <div data-enter="left" className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold tracking-widest text-[#A90E02] uppercase">
@@ -187,7 +115,7 @@ export default function ProjectsSection({ showAll = false }) {
         </div>
 
         {/* Section Heading */}
-        <div ref={headingRef} className="mb-20 md:mb-28">
+        <div data-enter="mask" className="mb-20 md:mb-28">
           <p className="font-mono-code text-xs tracking-widest text-[#A8A8A8] uppercase mb-4">
             {'// CURATED DEVELOPMENT SHOWCASE'}
           </p>
@@ -203,7 +131,7 @@ export default function ProjectsSection({ showAll = false }) {
         </div>
 
         {/* Project Entries List with Varied Layouts */}
-        <div ref={projectsListRef} className="space-y-28 md:space-y-40">
+        <div data-stagger="0.18" className="space-y-28 md:space-y-40">
           {visibleProjects.map((project, index) => {
             const isEven = index % 2 === 1;
 
@@ -284,7 +212,7 @@ export default function ProjectsSection({ showAll = false }) {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 bg-[#121212] border border-[#262626] font-mono-code text-[11px] text-[#FFFBD4] tracking-wider uppercase"
+                        className="tech-chip px-2.5 py-1 font-mono-code text-[11px] text-[#FFFBD4] tracking-wider uppercase"
                       >
                         {tech}
                       </span>
@@ -293,13 +221,13 @@ export default function ProjectsSection({ showAll = false }) {
 
                   {/* Action Links */}
                   <div className="flex flex-wrap items-center gap-3">
-                    <Link
+                    <a
                       href={`/projects/${project.id}`}
                       className="inline-flex items-center gap-2 border border-[#FFFBD4]/40 px-4 py-3 font-mono-code text-xs uppercase tracking-wider text-[#FFFBD4] transition-colors hover:border-[#FFFBD4] hover:bg-[#FFFBD4] hover:text-black"
                     >
                       <span>Project Details</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                    </a>
                     <a
                       href={project.live}
                       target="_blank"

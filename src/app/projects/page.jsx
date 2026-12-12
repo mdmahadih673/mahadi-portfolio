@@ -6,5 +6,9 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  return <ProjectsSection showAll />;
+  return (
+    <div data-cursor-page="projects">
+      <ProjectsSection showAll />
+    </div>
+  );
 }

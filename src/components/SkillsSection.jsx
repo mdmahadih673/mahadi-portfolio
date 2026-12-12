@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   CreditCard,
   Sparkles,
-  CheckCircle2,
   Code2,
 } from 'lucide-react';
 
@@ -49,7 +48,7 @@ export default function SkillsSection() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Index Header */}
-        <div className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
+        <div data-enter="left" className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold tracking-widest text-[#A90E02] uppercase">
@@ -57,60 +56,62 @@ export default function SkillsSection() {
             </span>
           </div>
           <span className="font-mono-code text-xs text-[#A8A8A8] uppercase tracking-widest">
-            AI-DRIVEN MERN STACK &amp; CAPABILITIES
+            TOOLS &amp; TECHNOLOGIES
           </span>
         </div>
 
         {/* Heading */}
-        <div className="mb-14">
+        <div data-enter="mask" className="mb-14">
           <p className="font-mono-code text-xs tracking-widest text-[#A8A8A8] uppercase mb-4">
-            // FULL STACK PRODUCTION ARSENAL
+            {'// CURRENT TOOLKIT'}
           </p>
           <h2 className="font-display text-5xl sm:text-7xl md:text-8xl text-[#FFFBD4] uppercase tracking-tight leading-[0.9]">
-            TECHNICAL ARSENAL &amp;
+            TOOLS I BUILD WITH
             <br />
-            <span className="text-[#A90E02]">SYSTEM CAPABILITIES</span>
+            <span className="text-[#A90E02]">AND KEEP LEARNING</span>
           </h2>
           <p className="mt-4 font-editorial text-sm md:text-base text-[#A8A8A8] max-w-2xl">
-            Derived directly from comprehensive AI-Driven Full Stack Web Engineering.
-            Covering modern reactive frontends, modular MVC backends, MongoDB persistence,
-            secure auth (BetterAuth, JWT, RBAC), payment gateways, and agentic AI tooling.
+            Technologies and tools I use while building web projects. Choose an area to explore what I’m learning and applying.
           </p>
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 pb-6 border-b border-[#202020]">
-          {filterTabs.map((tab) => {
-            const isActive = selectedFilter === tab.code;
-            return (
-              <button
-                key={tab.code}
-                onClick={() => setSelectedFilter(tab.code)}
-                className={`px-4 py-2 font-mono-code text-xs uppercase tracking-wider transition-all duration-200 border ${
-                  isActive
-                    ? 'bg-[#A90E02] border-[#A90E02] text-[#FFFBD4] font-bold shadow-sm'
-                    : 'bg-[#0E0E0E] border-[#262626] text-[#A8A8A8] hover:text-[#FFFBD4] hover:border-[#444444]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-          <div className="ml-auto hidden sm:flex items-center gap-2 font-mono-code text-xs text-[#A8A8A8]">
-            <Code2 className="w-3.5 h-3.5 text-[#A90E02]" />
-            <span>TOTAL INDEXED: {totalSkillsCount} TECHNOLOGIES</span>
+        <div data-enter="left" className="mb-10 border-b border-[#202020] pb-5">
+          <div role="group" aria-label="Filter skills by category" className="flex items-center gap-2 overflow-x-auto pb-3">
+            {filterTabs.map((tab) => {
+              const isActive = selectedFilter === tab.code;
+              return (
+                <button
+                  key={tab.code}
+                  onClick={() => setSelectedFilter(tab.code)}
+                  aria-pressed={isActive}
+                  className={`snake-hover snake-hover-filter px-4 py-2 font-mono-code text-xs uppercase tracking-wider transition-all duration-200 border ${
+                    isActive
+                      ? 'bg-[#A90E02] border-[#A90E02] text-[#FFFBD4] font-bold shadow-sm'
+                      : 'bg-[#0E0E0E] border-[#262626] text-[#A8A8A8] hover:text-[#FFFBD4] hover:border-[#444444]'
+                  }`}
+                >
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
+          <p aria-live="polite" className="mt-2 flex items-center gap-2 font-mono-code text-[11px] text-[#A8A8A8]">
+            <Code2 className="h-3.5 w-3.5 text-[#A90E02]" />
+            {displayedCategories.reduce((count, category) => count + category.items.length, 0)} technologies shown
+            <span className="text-[#555]">/ {totalSkillsCount} total</span>
+          </p>
         </div>
 
         {/* 6 Categorized Panels Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-stagger="0.12" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {displayedCategories.map((category) => {
             const IconComponent = CATEGORY_ICONS[category.code] || Layers;
 
             return (
               <div
                 key={category.code}
-                className="relative p-7 bg-[#0B0B0B] border border-[#222222] hover:border-[#A90E02] transition-all duration-300 flex flex-col justify-between group"
+                className="skill-card relative p-7 bg-[#0B0B0B] border border-[#222222] hover:border-[#A90E02] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Top Header */}
@@ -120,7 +121,7 @@ export default function SkillsSection() {
                         <IconComponent className="w-4 h-4" />
                       </div>
                       <span className="font-mono-code text-xs text-[#A8A8A8] tracking-widest">
-                        PHASE // {category.code}
+                        AREA // {category.code}
                       </span>
                     </div>
                     <span className="font-mono-code text-xs text-[#A90E02] font-bold">
@@ -143,11 +144,11 @@ export default function SkillsSection() {
                         key={skill.name}
                         className="p-3 bg-black border border-[#191919] group-hover:border-[#2C2C2C] transition-colors"
                       >
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="mb-1 flex items-center justify-between gap-2">
                           <span className="font-mono-code text-xs font-bold text-[#FFFBD4]">
                             {skill.name}
                           </span>
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#A90E02]" />
+                          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#A90E02]" />
                         </div>
                         <p className="font-editorial text-[11px] text-[#A8A8A8] leading-tight">
                           {skill.description}

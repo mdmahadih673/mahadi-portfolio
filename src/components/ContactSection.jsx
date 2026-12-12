@@ -83,7 +83,7 @@ export default function ContactSection() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Index Header */}
-        <div className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
+        <div data-enter="left" className="flex items-center justify-between border-b border-[#262626] pb-6 mb-16">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold tracking-widest text-[#A90E02] uppercase">
@@ -96,7 +96,7 @@ export default function ContactSection() {
         </div>
 
         {/* Large Typographic Heading */}
-        <div className="mb-20">
+        <div data-enter="mask" className="mb-20">
           <p className="font-mono-code text-xs tracking-widest text-[#A8A8A8] uppercase mb-4">
               {'// COLLABORATIONS, PROJECTS & OPPORTUNITIES'}
           </p>
@@ -112,7 +112,7 @@ export default function ContactSection() {
         {/* 2-Column Asymmetric Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Inquiries & Details */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
+          <div data-enter="left" className="lg:col-span-5 flex flex-col gap-8">
             <p className="font-editorial text-base md:text-lg text-[#A8A8A8] leading-relaxed">
               Whether you are looking to collaborate on an AI-driven MERN application,
               build custom full-stack web platforms, or discuss potential engineering
@@ -122,8 +122,8 @@ export default function ContactSection() {
             {/* Direct Contact Cards */}
             <div className="space-y-4">
               {/* Email Card with Copy Feature */}
-              <div className="p-5 bg-[#0D0D0D] border border-[#222222] flex items-center justify-between group hover:border-[#A90E02] transition-colors">
-                <div className="flex items-center gap-4">
+              <div className="contact-card snake-hover-card snake-hover-fast flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
                     <Mail className="w-5 h-5" />
                   </div>
@@ -133,7 +133,7 @@ export default function ContactSection() {
                     </span>
                     <a
                       href="mailto:mdmahadih673@gmail.com"
-                      className="font-mono-code text-sm text-[#FFFBD4] hover:text-[#A90E02] transition-colors"
+                      className="break-all font-mono-code text-sm text-[#FFFBD4] transition-colors hover:text-[#A90E02]"
                     >
                       mdmahadih673@gmail.com
                     </a>
@@ -142,7 +142,7 @@ export default function ContactSection() {
 
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2 border border-[#333333] hover:border-[#FFFBD4] text-[#A8A8A8] hover:text-[#FFFBD4] transition-colors"
+                  className="snake-hover snake-hover-reverse p-2 border border-[#333333] hover:border-[#FFFBD4] text-[#A8A8A8] hover:text-[#FFFBD4] transition-colors"
                   title="Copy email to clipboard"
                   aria-label="Copy email address"
                 >
@@ -159,9 +159,9 @@ export default function ContactSection() {
                 href="https://github.com/mdmahadih673"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 bg-[#0D0D0D] border border-[#222222] flex items-center justify-between group hover:border-[#A90E02] transition-colors block"
+                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
                     <GithubIcon className="w-5 h-5" />
                   </div>
@@ -169,7 +169,7 @@ export default function ContactSection() {
                     <span className="font-mono-code text-[11px] text-[#A8A8A8] uppercase tracking-wider block">
                       GITHUB REPOSITORIES
                     </span>
-                    <span className="font-mono-code text-sm text-[#FFFBD4]">
+                    <span className="break-all font-mono-code text-sm text-[#FFFBD4]">
                       github.com/mdmahadih673
                     </span>
                   </div>
@@ -184,9 +184,9 @@ export default function ContactSection() {
                 href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 bg-[#0D0D0D] border border-[#222222] flex items-center justify-between group hover:border-[#A90E02] transition-colors block"
+                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
                     <LinkedinIcon className="w-5 h-5" />
                   </div>
@@ -194,7 +194,7 @@ export default function ContactSection() {
                     <span className="font-mono-code text-[11px] text-[#A8A8A8] uppercase tracking-wider block">
                       LINKEDIN NETWORK
                     </span>
-                    <span className="font-mono-code text-sm text-[#FFFBD4]">
+                    <span className="break-all font-mono-code text-sm text-[#FFFBD4]">
                       in/md-mahadi-hasan
                     </span>
                   </div>
@@ -206,10 +206,13 @@ export default function ContactSection() {
 
               {/* Phone / WhatsApp Card */}
               <a
-                href="tel:01608171029"
-                className="p-5 bg-[#0D0D0D] border border-[#222222] flex items-center justify-between group hover:border-[#A90E02] transition-colors block"
+                href="https://wa.me/8801608171029"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Message Mahadi on WhatsApp"
+                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
                     <Phone className="w-5 h-5" />
                   </div>
@@ -217,13 +220,13 @@ export default function ContactSection() {
                     <span className="font-mono-code text-[11px] text-[#A8A8A8] uppercase tracking-wider block">
                       DIRECT PHONE / WHATSAPP
                     </span>
-                    <span className="font-mono-code text-sm text-[#FFFBD4]">
+                    <span className="break-all font-mono-code text-sm text-[#FFFBD4]">
                       +880 1608-171029
                     </span>
                   </div>
                 </div>
                 <span className="font-mono-code text-xs text-[#A8A8A8] group-hover:text-[#A90E02] transition-colors">
-                  [CALL ↗]
+                  [WHATSAPP ↗]
                 </span>
               </a>
             </div>
@@ -233,7 +236,7 @@ export default function ContactSection() {
               <a
                 href="/api/download-cv"
                 download="Mahadi_Hasan_MERN_Resume.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold hover:bg-[#850b02] transition-colors cursor-pointer"
+                className="snake-hover snake-hover-fast inline-flex items-center gap-2 px-6 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold hover:bg-[#850b02] transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download CV (PDF)</span>
@@ -241,7 +244,7 @@ export default function ContactSection() {
 
               <button
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-3 px-6 py-3 border border-[#333333] hover:border-[#A90E02] hover:text-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest transition-colors"
+                className="snake-hover snake-hover-reverse inline-flex items-center gap-3 px-6 py-3 border border-[#333333] hover:border-[#A90E02] hover:text-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest transition-colors"
               >
                 <ArrowUp className="w-4 h-4" />
                 <span>Return to Top</span>
@@ -250,7 +253,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <div className="lg:col-span-7 bg-[#0A0A0A] border-2 border-[#222222] p-8 md:p-12 relative">
+          <div data-enter="right" className="contact-form-panel relative border-2 border-[#222222] bg-[#0A0A0A] p-5 sm:p-8 md:col-span-7 md:p-12 lg:col-span-7">
             <div className="flex items-center justify-between pb-6 border-b border-[#1E1E1E] mb-8">
               <span className="font-mono-code text-xs text-[#A8A8A8] uppercase tracking-widest">
                 {'// TRANSMISSION INTERFACE'}
@@ -261,7 +264,7 @@ export default function ContactSection() {
             </div>
 
             {status === 'success' ? (
-              <div className="py-12 flex flex-col items-center text-center space-y-4">
+              <div role="status" aria-live="polite" className="flex flex-col items-center space-y-4 py-12 text-center">
                 <div className="w-14 h-14 bg-[#A90E02] text-[#FFFBD4] flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
@@ -278,7 +281,7 @@ export default function ContactSection() {
                     setStatusMessage('');
                     setFormData({ name: '', email: '', message: '' });
                   }}
-                  className="mt-6 px-6 py-2.5 bg-black border border-[#444444] text-xs font-mono-code uppercase tracking-wider text-[#FFFBD4] hover:border-[#A90E02]"
+                  className="snake-hover snake-hover-slow mt-6 px-6 py-2.5 bg-black border border-[#444444] text-xs font-mono-code uppercase tracking-wider text-[#FFFBD4] hover:border-[#A90E02]"
                 >
                   SEND ANOTHER TRANSMISSION
                 </button>
@@ -297,21 +300,26 @@ export default function ContactSection() {
                   >
                     YOUR NAME <span className="text-[#A90E02]">*</span>
                   </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    maxLength={120}
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Alexander Vance"
-                    className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors ${
-                      errors.name ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
-                    }`}
-                  />
+                  <div className={`snake-field ${errors.name ? 'snake-field-error' : ''}`}>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      maxLength={120}
+                      autoComplete="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Alexander Vance"
+                      className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors ${
+                        errors.name ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
+                      }`}
+                    />
+                  </div>
                   {errors.name && (
-                    <p className="mt-1 font-mono-code text-xs text-[#A90E02]">{errors.name}</p>
+                    <p id="name-error" className="mt-1 font-mono-code text-xs text-[#A90E02]">{errors.name}</p>
                   )}
                 </div>
 
@@ -323,21 +331,27 @@ export default function ContactSection() {
                   >
                     EMAIL ADDRESS <span className="text-[#A90E02]">*</span>
                   </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    maxLength={254}
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. alexander@enterprise.com"
-                    className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors ${
-                      errors.email ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
-                    }`}
-                  />
+                  <div className={`snake-field ${errors.email ? 'snake-field-error' : ''}`}>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      maxLength={254}
+                      autoComplete="email"
+                      inputMode="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="e.g. alexander@enterprise.com"
+                      className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors ${
+                        errors.email ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
+                      }`}
+                    />
+                  </div>
                   {errors.email && (
-                    <p className="mt-1 font-mono-code text-xs text-[#A90E02]">{errors.email}</p>
+                    <p id="email-error" className="mt-1 font-mono-code text-xs text-[#A90E02]">{errors.email}</p>
                   )}
                 </div>
 
@@ -349,21 +363,25 @@ export default function ContactSection() {
                   >
                     PROJECT INQUIRY / MESSAGE <span className="text-[#A90E02]">*</span>
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    maxLength={4000}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Outline your project scope, technical requirements, or schedule..."
-                    className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors resize-none ${
-                      errors.message ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
-                    }`}
-                  />
+                  <div className={`snake-field ${errors.message ? 'snake-field-error' : ''}`}>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      required
+                      maxLength={4000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'message-error' : undefined}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Outline your project scope, technical requirements, or schedule..."
+                      className={`w-full px-4 py-3 bg-black border text-sm text-[#FFFBD4] placeholder-[#444444] font-editorial focus:outline-none transition-colors resize-none ${
+                        errors.message ? 'border-[#A90E02]' : 'border-[#262626] focus:border-[#FFFBD4]'
+                      }`}
+                    />
+                  </div>
                   {errors.message && (
-                    <p className="mt-1 font-mono-code text-xs text-[#A90E02]">
+                    <p id="message-error" className="mt-1 font-mono-code text-xs text-[#A90E02]">
                       {errors.message}
                     </p>
                   )}
@@ -376,7 +394,7 @@ export default function ContactSection() {
                       {emailSetupRequired ? 'Direct email sending needs SMTP setup. You can still send this message using your email app.' : statusMessage}
                     </p>
                     {emailSetupRequired && (
-                      <a href={fallbackMailto} className="inline-flex items-center gap-2 border border-[#A90E02] px-4 py-3 font-mono-code text-xs font-bold uppercase tracking-widest text-[#FFFBD4] hover:bg-[#A90E02]">
+                      <a href={fallbackMailto} className="snake-hover snake-hover-fast inline-flex items-center gap-2 border border-[#A90E02] px-4 py-3 font-mono-code text-xs font-bold uppercase tracking-widest text-[#FFFBD4] hover:bg-[#A90E02]">
                         OPEN EMAIL APP <Mail className="h-4 w-4" />
                       </a>
                     )}
@@ -385,7 +403,8 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full py-4 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-3 hover:bg-[#850b02] transition-colors disabled:opacity-50"
+                  aria-busy={status === 'submitting'}
+                  className="snake-hover snake-hover-fast w-full py-4 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-3 hover:bg-[#850b02] transition-colors disabled:opacity-50"
                 >
                   {status === 'submitting' ? (
                     <span>DISPATCHING...</span>
