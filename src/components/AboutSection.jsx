@@ -40,7 +40,7 @@ export default function AboutSection() {
         <div data-stagger="0.16" className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column (5 Cols): Developer Portrait & Status Card */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="relative border-2 border-black bg-black p-3">
+            <div className="about-always-scribble snake-hover-card snake-hover-slow relative border-2 border-black bg-black p-3">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
                 <Image
                   src="/images/about-portrait.jpg"
@@ -59,7 +59,7 @@ export default function AboutSection() {
             </div>
 
             {/* Quick Metadata Pill */}
-            <div className="border border-black/20 p-5 bg-white/40 flex flex-col gap-3">
+            <div className="about-always-scribble snake-hover-card snake-hover-slow border border-black/20 p-5 bg-white/40 flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-[#A90E02] shrink-0" />
                 <span className="font-mono-code text-xs text-black/80 font-bold uppercase tracking-wider">
@@ -141,7 +141,7 @@ export default function AboutSection() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="border border-black/15 bg-white/40 p-5">
+              <div className="about-always-scribble snake-hover-card snake-hover-slow border border-black/15 bg-white/40 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <BookOpen className="h-4 w-4 text-[#A90E02]" />
                   <h3 className="font-mono-code text-xs uppercase tracking-widest text-black/60">EDUCATION</h3>
@@ -153,7 +153,7 @@ export default function AboutSection() {
                   <p className="mt-1 font-editorial text-sm text-black/70">Completed in 2023</p>
                 </div>
               </div>
-              <div className="border border-black/15 bg-white/40 p-5">
+              <div className="about-always-scribble snake-hover-card snake-hover-slow border border-black/15 bg-white/40 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <Heart className="h-4 w-4 text-[#A90E02]" />
                   <h3 className="font-mono-code text-xs uppercase tracking-widest text-black/60">OUTSIDE THE CODE</h3>
@@ -169,7 +169,7 @@ export default function AboutSection() {
               <a
                 href="/api/download-cv"
                 download="Mahadi_Hasan_MERN_Resume.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider font-bold hover:bg-[#880b02] transition-colors duration-300 cursor-pointer"
+                className="snake-hover snake-hover-fast inline-flex items-center gap-2 px-6 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider font-bold hover:bg-[#880b02] transition-colors duration-300 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download CV (PDF)</span>
@@ -179,7 +179,7 @@ export default function AboutSection() {
                 href="https://github.com/mdmahadih673"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-black text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:bg-[#A90E02] transition-colors duration-300"
+                className="snake-hover snake-hover-reverse inline-flex items-center gap-2 px-5 py-3 bg-black text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:bg-[#A90E02] transition-colors duration-300"
               >
                 <GithubIcon className="w-4 h-4" />
                 <span>GitHub Profile</span>
@@ -190,7 +190,7 @@ export default function AboutSection() {
                 href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border-2 border-black text-black font-mono-code text-xs uppercase tracking-wider hover:bg-black hover:text-[#FFFBD4] transition-colors duration-300"
+                className="snake-hover snake-hover-fast inline-flex items-center gap-2 px-5 py-3 border-2 border-black text-black font-mono-code text-xs uppercase tracking-wider hover:bg-black hover:text-[#FFFBD4] transition-colors duration-300"
               >
                 <LinkedinIcon className="w-4 h-4 text-[#A90E02]" />
                 <span>LinkedIn</span>
@@ -199,7 +199,7 @@ export default function AboutSection() {
 
               <a
                 href="mailto:mdmahadih673@gmail.com"
-                className="inline-flex items-center gap-2 px-5 py-3 border-2 border-black text-black font-mono-code text-xs uppercase tracking-wider hover:bg-[#A90E02] hover:text-[#FFFBD4] hover:border-[#A90E02] transition-colors duration-300"
+                className="snake-hover snake-hover-reverse inline-flex items-center gap-2 px-5 py-3 border-2 border-black text-black font-mono-code text-xs uppercase tracking-wider hover:bg-[#A90E02] hover:text-[#FFFBD4] hover:border-[#A90E02] transition-colors duration-300"
               >
                 <Mail className="w-4 h-4" />
                 <span>Email</span>

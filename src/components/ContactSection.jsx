@@ -122,7 +122,7 @@ export default function ContactSection() {
             {/* Direct Contact Cards */}
             <div className="space-y-4">
               {/* Email Card with Copy Feature */}
-              <div className="contact-card snake-hover-card snake-hover-fast flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5">
+              <div className="contact-always-scribble contact-card snake-hover-card snake-hover-fast flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5">
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
                     <Mail className="w-5 h-5" />
@@ -159,7 +159,7 @@ export default function ContactSection() {
                 href="https://github.com/mdmahadih673"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
+                className="contact-always-scribble contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
@@ -184,7 +184,7 @@ export default function ContactSection() {
                 href="https://www.linkedin.com/in/md-mahadi-hasan-792ba8344/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
+                className="contact-always-scribble contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
@@ -210,7 +210,7 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message Mahadi on WhatsApp"
-                className="contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
+                className="contact-always-scribble contact-card snake-hover-card snake-hover-fast block flex items-center justify-between gap-3 border border-[#222222] bg-[#0D0D0D] p-4 transition-colors group hover:border-[#A90E02] sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 bg-black border border-[#2B2B2B] flex items-center justify-center text-[#A90E02]">
@@ -253,7 +253,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <div data-enter="right" className="contact-form-panel relative border-2 border-[#222222] bg-[#0A0A0A] p-5 sm:p-8 md:col-span-7 md:p-12 lg:col-span-7">
+          <div data-enter="right" className="contact-always-scribble snake-hover-card snake-hover-slow contact-form-panel relative border-2 border-[#222222] bg-[#0A0A0A] p-5 sm:p-8 md:col-span-7 md:p-12 lg:col-span-7">
             <div className="flex items-center justify-between pb-6 border-b border-[#1E1E1E] mb-8">
               <span className="font-mono-code text-xs text-[#A8A8A8] uppercase tracking-widest">
                 {'// TRANSMISSION INTERFACE'}

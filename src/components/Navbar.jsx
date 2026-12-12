@@ -204,7 +204,7 @@ export default function Navbar() {
             <a
               href="/api/download-cv"
               download="Mahadi_Hasan_MERN_Resume.pdf"
-              className="w-full py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="snake-hover snake-hover-fast w-full py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download CV (PDF)</span>

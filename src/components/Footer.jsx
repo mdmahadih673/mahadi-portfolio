@@ -41,7 +41,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-9 flex max-w-7xl flex-col gap-3 border-t border-[#1F1F1F] pt-5 font-mono-code text-[10px] uppercase tracking-wider text-[#777] sm:flex-row sm:items-center sm:justify-between">
         <span>© Mahadi Hasan. All rights reserved.</span>
-        <Link href="/#hero" className="inline-flex w-fit items-center gap-2 transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A90E02]">
+        <Link href="/#hero" className="snake-hover snake-hover-fast inline-flex w-fit items-center gap-2 transition-colors hover:text-[#FFFBD4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A90E02]">
           Back to top <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 text-[#A90E02]" />
         </Link>
       </div>

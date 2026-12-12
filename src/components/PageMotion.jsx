@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -11,7 +11,7 @@ export default function PageMotion() {
   const progressRef = useRef(null);
   const pathname = usePathname();
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const progress = progressRef.current;
     let frame = 0;
 

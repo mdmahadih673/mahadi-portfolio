@@ -53,7 +53,7 @@ export default function ExperienceSection() {
 
         <div data-stagger="0.16" className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {learningCards.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="experience-card snake-hover-card snake-hover-slow border border-[#262626] bg-[#0D0D0D] p-6 md:p-7">
+            <article key={title} className="experience-always-scribble experience-card snake-hover-card snake-hover-slow border border-[#262626] bg-[#0D0D0D] p-6 md:p-7">
               <Icon className="mb-5 h-5 w-5 text-[#A90E02]" />
               <h3 className="mb-3 font-display text-2xl uppercase text-[#FFFBD4]">{title}</h3>
               <p className="font-editorial text-sm leading-relaxed text-[#A8A8A8]">{text}</p>

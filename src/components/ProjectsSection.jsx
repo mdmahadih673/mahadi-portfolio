@@ -223,7 +223,7 @@ export default function ProjectsSection({ showAll = false }) {
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={`/projects/${project.id}`}
-                      className="inline-flex items-center gap-2 border border-[#FFFBD4]/40 px-4 py-3 font-mono-code text-xs uppercase tracking-wider text-[#FFFBD4] transition-colors hover:border-[#FFFBD4] hover:bg-[#FFFBD4] hover:text-black"
+                      className="snake-hover snake-hover-fast inline-flex items-center gap-2 border border-[#FFFBD4]/40 px-4 py-3 font-mono-code text-xs uppercase tracking-wider text-[#FFFBD4] transition-colors hover:border-[#FFFBD4] hover:bg-[#FFFBD4] hover:text-black"
                     >
                       <span>Project Details</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -232,7 +232,7 @@ export default function ProjectsSection({ showAll = false }) {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider font-bold hover:bg-[#850b02] transition-colors"
+                      className="snake-hover snake-hover-reverse inline-flex items-center gap-2 px-5 py-3 bg-[#A90E02] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider font-bold hover:bg-[#850b02] transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Live Preview</span>
@@ -243,7 +243,7 @@ export default function ProjectsSection({ showAll = false }) {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-3 border border-[#333333] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:border-[#A90E02] hover:text-[#A90E02] transition-colors"
+                      className="snake-hover snake-hover-fast inline-flex items-center gap-2 px-4 py-3 border border-[#333333] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:border-[#A90E02] hover:text-[#A90E02] transition-colors"
                     >
                       <GithubIcon className="w-4 h-4" />
                       <span>{project.backendGithub ? 'Frontend Code' : 'GitHub Code'}</span>
@@ -253,7 +253,7 @@ export default function ProjectsSection({ showAll = false }) {
                         href={project.backendGithub}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-3 border border-[#333333] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:border-[#A90E02] hover:text-[#A90E02] transition-colors"
+                        className="snake-hover snake-hover-reverse inline-flex items-center gap-2 px-4 py-3 border border-[#333333] text-[#FFFBD4] font-mono-code text-xs uppercase tracking-wider hover:border-[#A90E02] hover:text-[#A90E02] transition-colors"
                       >
                         <GithubIcon className="w-4 h-4" />
                         <span>Backend Code</span>
@@ -272,7 +272,7 @@ export default function ProjectsSection({ showAll = false }) {
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/projects"
-              className="inline-flex items-center gap-3 border border-[#FFFBD4]/40 px-6 py-4 font-mono-code text-xs font-bold uppercase tracking-widest text-[#FFFBD4] transition-colors hover:border-[#A90E02] hover:bg-[#A90E02]"
+              className="snake-hover snake-hover-fast inline-flex items-center gap-3 border border-[#FFFBD4]/40 px-6 py-4 font-mono-code text-xs font-bold uppercase tracking-widest text-[#FFFBD4] transition-colors hover:border-[#A90E02] hover:bg-[#A90E02]"
             >
               See All Projects
               <ArrowUpRight className="h-4 w-4" />
