@@ -4,7 +4,7 @@ import { projectsData } from '@/data/projects';
 import { ExternalLink, ArrowUpRight, FolderGit2, Check } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
-const featuredProjectIds = ['frostfit', 'mentorlagbe'];
+const featuredProjectIds = ['redlink', 'frostfit', 'mentorlagbe'];
 
 export default function ProjectsSection({ showAll = false }) {
   const visibleProjects = showAll
@@ -23,7 +23,7 @@ export default function ProjectsSection({ showAll = false }) {
           <div data-enter="mask" className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[#262626] pb-7 md:mb-12">
             <div>
               <p className="mb-3 flex items-center gap-3 font-mono-code text-xs font-bold uppercase tracking-widest text-[#A90E02]">
-                <span className="h-[2px] w-8 bg-[#A90E02]" /> 09 / PROJECTS
+                <span className="h-[2px] w-8 bg-[#A90E02]" /> {String(visibleProjects.length).padStart(2, '0')} / PROJECTS
               </p>
               <h1 className="font-display text-5xl uppercase leading-none tracking-tight text-[#FFFBD4] sm:text-6xl md:text-7xl">
                 All projects

@@ -287,5 +287,38 @@ export const projectsData = [
     live: "https://doctor-tracker-client-eight.vercel.app",
     backendLive: "https://doctor-tracker-server-plum-ten.vercel.app",
     layoutVariant: "editorial-left"
+  },
+  {
+    id: "redlink",
+    number: "10",
+    title: "RedLink",
+    tagline: "Connecting blood donors with people in need",
+    category: "Blood Donation & Donor Coordination Platform",
+    year: "2026",
+    image: "/images/project-redlink.jpg",
+    overview: "RedLink is a full-stack blood donation platform for donor discovery, donation requests, volunteer coordination, and administration. Donors can manage profiles and availability, while volunteers and admins coordinate requests through role-based workspaces.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Better Auth", "Express.js", "MongoDB", "Stripe", "Google Gemini"],
+    features: [
+      "Register and manage donor profiles, blood groups, locations, and availability",
+      "Search and filter donors with paginated results",
+      "Create and manage donation requests with status updates and notifications",
+      "Separate donor, volunteer, and admin dashboards with role-based access",
+      "Stripe-backed funding, verified payment webhooks, and a Gemini chatbot"
+    ],
+    challenges: [
+      "Coordinating donor, volunteer, and admin permissions across protected workflows",
+      "Keeping donation request changes and recipient notifications consistent between the client and API",
+      "Verifying JWT access and Stripe webhook events across separate frontend and backend deployments"
+    ],
+    futurePlans: [
+      "Add automated end-to-end checks for donor search, donation requests, and role-based workflows",
+      "Improve donor discovery with clearer availability and location filters",
+      "Expand accessibility and monitoring for donation request and notification flows"
+    ],
+    github: "https://github.com/mdmahadih673/redlink-blood-donation/tree/main",
+    backendGithub: "https://github.com/mdmahadih673/redlink-blood-donation/tree/main/server",
+    live: "https://redlinkclient.vercel.app/",
+    backendLive: "https://redlinkserver.vercel.app/",
+    layoutVariant: "editorial-right"
   }
 ];
