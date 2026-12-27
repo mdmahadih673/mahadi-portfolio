@@ -35,15 +35,9 @@ function makeCalendar(days) {
 }
 
 function getStreaks(days = []) {
-  let longest = 0;
-  let run = 0;
-  for (const day of days) {
-    run = day.count > 0 ? run + 1 : 0;
-    longest = Math.max(longest, run);
-  }
   let current = 0;
   for (let index = days.length - 1; index >= 0 && days[index].count > 0; index -= 1) current += 1;
-  return { current, longest };
+  return { current };
 }
 
 function activityLabel(item) {
@@ -147,7 +141,7 @@ export default function GithubContributionsSection() {
               {[
                 { label: 'Total contributions', value: data.total.toLocaleString(), icon: GitCommitHorizontal },
                 { label: 'Current streak', value: `${streaks.current} days`, icon: Flame },
-                { label: 'Longest streak', value: `${streaks.longest} days`, icon: Flame },
+                { label: 'Longest streak', value: overview?.longestStreak == null ? '—' : `${overview.longestStreak} days`, icon: Flame },
               ].map(({ label, value, icon: Icon }) => (
                 <div key={label} className="flex min-h-24 items-center gap-4 bg-[#090B10] px-5 py-4 sm:justify-center sm:text-center">
                   <Icon className="h-5 w-5 shrink-0 text-[#A90E02] sm:hidden" />

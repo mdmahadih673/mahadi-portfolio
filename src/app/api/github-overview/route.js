@@ -2,6 +2,7 @@ import { cacheLife } from 'next/cache';
 
 const USERNAME = 'mdmahadih673';
 const PROFILE_URL = `https://github.com/${USERNAME}`;
+const STREAK_STATS_URL = `https://streak-stats.demolab.com/?user=${USERNAME}&hide_border=true&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=22D3EE&card_width=1180`;
 const requestHeaders = { 'User-Agent': 'Mozilla/5.0 (compatible; mahadi-portfolio/1.0)' };
 
 async function getText(url, accept = 'text/html') {
@@ -51,12 +52,14 @@ async function getGitHubOverview() {
   if (!Number.isFinite(repoCount)) throw new Error('GitHub repository count was not found');
 
   const pageCount = Math.ceil(repoCount / 30);
-  const [repoPages, activityFeed] = await Promise.all([
+  const [repoPages, activityFeed, streakStatsSvg] = await Promise.all([
     Promise.all(Array.from({ length: pageCount }, (_, index) =>
       getText(`${PROFILE_URL}?tab=repositories&page=${index + 1}`),
     )),
     getText(`${PROFILE_URL}.atom`, 'application/atom+xml'),
+    getText(STREAK_STATS_URL, 'image/svg+xml'),
   ]);
+  const longestStreak = Number(streakStatsSvg.match(/Longest Streak big number[\s\S]*?<text\b[^>]*>\s*(\d+)\s*<\/text>/i)?.[1]);
   const repos = repoPages.flatMap(parseRepositories);
   const languageCounts = new Map();
   for (const repo of repos) {
@@ -66,6 +69,7 @@ async function getGitHubOverview() {
   return {
     publicRepos: repoCount,
     stars: repos.reduce((sum, repo) => sum + repo.stars, 0),
+    longestStreak: Number.isFinite(longestStreak) ? longestStreak : null,
     languages: [...languageCounts.entries()]
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count)
