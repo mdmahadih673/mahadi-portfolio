@@ -29,7 +29,7 @@ export default function ExperienceSection() {
           <div className="flex items-center gap-3">
             <span className="h-[2px] w-8 bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#A90E02]">
-              [ 05 / EXPERIENCE ]
+              [ 06 / EXPERIENCE ]
             </span>
           </div>
           <span className="font-mono-code text-xs uppercase tracking-widest text-[#A8A8A8]">

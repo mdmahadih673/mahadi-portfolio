@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#works', id: 'works' },
+  { label: 'GitHub', href: '#contributions', id: 'contributions' },
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
@@ -39,7 +40,7 @@ export default function Navbar() {
       setIsScrolled(scrollY > 80);
 
       // Detect active section
-      const sections = ['hero', 'about', 'skills', 'works', 'experience', 'contact'];
+      const sections = ['hero', 'about', 'skills', 'works', 'contributions', 'experience', 'contact'];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el) {

@@ -87,7 +87,7 @@ export default function ContactSection() {
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#A90E02]" />
             <span className="font-mono-code text-xs font-bold tracking-widest text-[#A90E02] uppercase">
-              [ 06 / CONTACT ]
+              [ 07 / CONTACT ]
             </span>
           </div>
           <span className="font-mono-code text-xs text-[#A8A8A8] uppercase tracking-widest">
